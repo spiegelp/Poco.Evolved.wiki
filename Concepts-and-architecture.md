@@ -14,6 +14,9 @@ All migrations will be run by a migration controller. The abstract class `Abstra
 * `ClassMigrationController` looks for specific classes, which will run the migrations
 
 ## SimpleMigrationController
-`SimpleMigrationController` is an abstract class which already implements all the managing logic. An application will implement an own controller which inherits `SimpleMigrationController`. It must implement the `CurrentVersionNumber` property and the `ApplyMigration` method. 
+`SimpleMigrationController` is an abstract class which already implements all the managing logic. An application will implement an own controller which inherits `SimpleMigrationController` or better its special sub class in the package for the correspondig database. It must implement the `CurrentVersionNumber` property and the `ApplyMigration` method. 
 
 `CurrentVersionNumber` is the up to date version number of the data model. If the database has an older version, `SimpleMigrationController` will call the `ApplyMigration` method for each outstanding version. `ApplyMigration` will known what to do for each and every version number. 
+
+## ClassMigrationController
+`ClassMigrationController` will run migrations by looking for migration classes and let them do the corresponding migration work. A migration class must implement the `IDataMigration` interface. This interface exposes an API to get all relevant data for a migration and finally run it. Futhermore the class must be marked with the `Migration` attribute to be considered by the controller. `ClassMigrationController` will look for all classes implementing `IDataMigration` and with a `Migration` attribute. Every data migration of these classes with a higher version than installed on the database will be run. 
