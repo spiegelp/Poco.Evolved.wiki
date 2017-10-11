@@ -5,3 +5,8 @@ It consists of the following packages:
 * Poco.Evolved.Core
 * Poco.Evolved.LiteDB
 * Poco.Evolved.SQL
+
+Poco.Evolved is licensed under the [MIT](https://github.com/spiegelp/Poco.Evolved/blob/master/LICENSE) license.
+
+# Documentation
+* [Concepts and architecture](https://github.com/spiegelp/Poco.Evolved/wiki/Concepts-and-architecture)
