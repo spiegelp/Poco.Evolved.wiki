@@ -10,4 +10,4 @@ Poco.Evolved is licensed under the [MIT](https://github.com/spiegelp/Poco.Evolve
 
 # Documentation
 * [Concepts and architecture](https://github.com/spiegelp/Poco.Evolved/wiki/Concepts-and-architecture)
-* [Poco.Evolved.Core](https://github.com/spiegelp/Poco.Evolved/wiki/Poco.Evolved.SQL)
+* [Poco.Evolved.SQL](https://github.com/spiegelp/Poco.Evolved/wiki/Poco.Evolved.SQL)
