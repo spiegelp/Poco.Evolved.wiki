@@ -116,3 +116,15 @@ using (IDbConnection connection = OpenDatabaseConnection())
     sqlClassMigrationController.ApplyMigrations();
 }
 ```
+
+There is a shortcut to use the content of a SQL script. Derive your class from `SQLFileDataMigration` and provide the file path in the base constructor call: 
+
+```c#
+[Migration(1, Description = "insert Alice as a person")]
+public class InsertAliceMigration : SQLFileDataMigration
+{
+    public InsertAliceMigration() : base(@"C:\migrations\insert_alice.sql") { }
+}
+```
+
+Attention: The SQL files must be UTF-8 encoded.
