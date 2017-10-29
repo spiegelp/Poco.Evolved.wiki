@@ -76,3 +76,43 @@ using (IDbConnection connection = OpenDatabaseConnection())
     simpleMigrationController.ApplyMigrations();
 }
 ```
+
+## Run class based migrations
+Class based migrations will be run by `SQLClassMigrationController`. It looks inside a specific assembly for concrete classes implementing the `IDataMigration<SQLUnitOfWork>` interface with the `Migration` attribute. The `Migration` attribute requires a value for the `VersionNumber` attribute. `IDataMigration` requires to implement the `ApplyMigration` method which will do the migration work. It will have access to the transaction and database connection via the `UnitOfWork` property. All found migrations will be checked for their version number and applied if it was not already run for the database. 
+
+Derive your classes from `SQLDataMigration` and implement a data migration:
+```c#
+[Migration(1, Description = "insert Alice as a person")]
+public class InsertAliceMigration : SQLDataMigration
+{
+    public override void ApplyMigration()
+    {
+        using (IDbCommand command = UnitOfWork.Connection.CreateCommand())
+        {
+            command.Transaction = UnitOfWork.Transaction;
+            command.CommandText = "INSERT INTO PERSONS (ID, NAME, AGE) VALUES (1, 'Alice', 32)";
+            command.ExecuteNonQuery();
+        }
+    }
+}
+```
+
+Then create an instance of `SQLClassMigrationController` and call the `ApplyMigrations` method: 
+
+```c#
+// open a database connection
+using (IDbConnection connection = OpenDatabaseConnection())
+{
+    // instantiate the controller
+    //     - factory for units of work to run every migration in an own transaction
+    //     - helper for SQLite databases used by the controller to manage the table with the installed versions
+    //     - optional parameter for the assembly to look for the migrations
+    SQLClassMigrationController sqlClassMigrationController = new SQLClassMigrationController(
+        new SQLUnitOfWorkFactory(connection),
+        DatabaseHelperFactory.CreateDatabaseHelper(DatabaseType.SQLite)
+    );
+
+    // apply the outstanding migrations
+    sqlClassMigrationController.ApplyMigrations();
+}
+```
